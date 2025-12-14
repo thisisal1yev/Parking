@@ -1,75 +1,79 @@
-<script setup lang="ts">
-useHead({
-  meta: [{ name: "viewport", content: "width=device-width, initial-scale=1" }],
-  link: [{ rel: "icon", href: "/favicon.ico" }],
-  htmlAttrs: {
-    lang: "en",
-  },
-});
+<script lang="ts" setup>
+import type { DropdownMenuItem } from "@nuxt/ui";
 
-const title = "Nuxt Starter Template";
-const description =
-  "A production-ready starter template powered by Nuxt UI. Build beautiful, accessible, and performant applications in minutes, not hours.";
+const navItems = [
+  { title: "Map", to: "/", icon: "lucide:map" },
+  { title: "Sessions", to: "/", icon: "lucide:clock" },
+  { title: "Profile", to: "/", icon: "lucide:circle-user" },
+];
 
-useSeoMeta({
-  title,
-  description,
-  ogTitle: title,
-  ogDescription: description,
-  ogImage: "https://ui.nuxt.com/assets/templates/nuxt/starter-light.png",
-  twitterImage: "https://ui.nuxt.com/assets/templates/nuxt/starter-light.png",
-  twitterCard: "summary_large_image",
-});
+const items: DropdownMenuItem[][] = [
+  [
+    {
+      label: "Profile",
+      icon: "i-lucide-circle-user",
+    },
+  ],
+  [
+    {
+      label: "Copy",
+      icon: "i-lucide-",
+    },
+    {
+      label: "Logout",
+      color: "error",
+      icon: "i-lucide-log-out",
+    },
+  ],
+];
+
 </script>
 
 <template>
   <UApp>
     <UHeader>
       <template #left>
-        <NuxtLink to="/">
-          <AppLogo class="w-auto h-6 shrink-0" />
-        </NuxtLink>
+        <NuxtLink to="/" class="flex items-center space-x-2">
+          <Icon
+            name="mdi:car-multiple"
+            class="w-6 h-6 text-primary"
+            size="24"
+          />
 
-        <TemplateMenu />
+          <span class="text-xl font-bold">Parking</span>
+        </NuxtLink>
       </template>
 
-      <template #right>
-        <UColorModeButton />
-
+      <nav class="space-x-5">
         <UButton
-          to="https://github.com/nuxt-ui-templates/starter"
-          target="_blank"
-          icon="i-simple-icons-github"
-          aria-label="GitHub"
-          color="neutral"
+          v-for="item in navItems"
+          to="/"
           variant="ghost"
-        />
+          color="neutral"
+        >
+          <Icon :name="item.icon" class="w-6 h-6 mr-1" size="24" />
+
+          <span>{{ item.title }}</span>
+        </UButton>
+      </nav>
+
+      <template #right>
+        <UColorModeButton as="button" class="mr-1.5" />
+
+        <ClientOnly>
+          <UDropdownMenu
+            :items="items"
+            :content="{ align: 'start' }"
+            :ui="{ content: 'w-48' }"
+          >
+            <UAvatar src="https://github.com/benjamincanac.png" size="lg" />
+          </UDropdownMenu>
+        </ClientOnly>
       </template>
     </UHeader>
 
     <UMain>
       <NuxtPage />
     </UMain>
-
-    <USeparator icon="i-simple-icons-nuxtdotjs" />
-
-    <UFooter>
-      <template #left>
-        <p class="text-sm text-muted">
-          Built with Nuxt UI • © {{ new Date().getFullYear() }}
-        </p>
-      </template>
-
-      <template #right>
-        <UButton
-          to="https://github.com/nuxt-ui-templates/starter"
-          target="_blank"
-          icon="i-simple-icons-github"
-          aria-label="GitHub"
-          color="neutral"
-          variant="ghost"
-        />
-      </template>
-    </UFooter>
   </UApp>
 </template>
