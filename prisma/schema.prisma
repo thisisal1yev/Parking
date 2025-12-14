@@ -1,9 +1,3 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
-
 generator client {
   provider = "prisma-client"
   output   = "../generated/prisma"
@@ -11,4 +5,115 @@ generator client {
 
 datasource db {
   provider = "postgresql"
+}
+
+model User {
+  id           Int           @id @default(autoincrement())
+  email        String        @unique
+  password     String
+  name         String
+  role         Role          @default(USER)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  cars         Car[]
+  reservations Reservation[]
+  sessions     Session[]
+
+  @@index([email])
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  userId    Int
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Car {
+  id           Int           @id @default(autoincrement())
+  userId       Int
+  make         String
+  model        String
+  year         Int
+  plateNumber  String        @unique
+  color        String
+  createdAt    DateTime      @default(now())
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  reservations Reservation[]
+
+  @@index([userId])
+  @@index([plateNumber])
+}
+
+model Parking {
+  id           Int            @id @default(autoincrement())
+  name         String
+  description  String?
+  address      String
+  latitude     Float
+  longitude    Float
+  totalSpaces  Int
+  pricePerHour Float          @default(2.50)
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  spaces       ParkingSpace[]
+
+  @@index([latitude, longitude])
+}
+
+model ParkingSpace {
+  id           Int           @id @default(autoincrement())
+  parkingId    Int
+  identifier   String
+  isCovered    Boolean       @default(false)
+  isElectric   Boolean       @default(false)
+  status       SpaceStatus   @default(AVAILABLE)
+  createdAt    DateTime      @default(now())
+  parking      Parking       @relation(fields: [parkingId], references: [id], onDelete: Cascade)
+  reservations Reservation[]
+
+  @@unique([parkingId, identifier])
+  @@index([parkingId])
+  @@index([status])
+}
+
+model Reservation {
+  id             Int               @id @default(autoincrement())
+  userId         Int
+  carId          Int
+  parkingSpaceId Int
+  startAt        DateTime
+  endAt          DateTime
+  status         ReservationStatus @default(ACTIVE)
+  totalPrice     Float
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+  car            Car               @relation(fields: [carId], references: [id], onDelete: Cascade)
+  parkingSpace   ParkingSpace      @relation(fields: [parkingSpaceId], references: [id], onDelete: Cascade)
+  user           User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([parkingSpaceId])
+  @@index([status])
+  @@index([startAt, endAt])
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum SpaceStatus {
+  AVAILABLE
+  OCCUPIED
+  MAINTENANCE
+}
+
+enum ReservationStatus {
+  ACTIVE
+  COMPLETED
+  CANCELLED
 }
