@@ -3,8 +3,9 @@ const mode = ref<"map" | "list">("map");
 const searchQuery = ref("");
 const debouncedSearchQuery = useDebounce(searchQuery, 400);
 const priceRange = ref<[number, number]>([0, 10000]);
-const onlyWithCharging = ref(false);
 const onlyAvailable = ref(false);
+const selectItems = ref(["All", "With Charging", "Without Charging"]);
+const selectValue = ref("All");
 
 const onPriceCommit = (value: [number, number]) => {
   priceRange.value = value;
@@ -27,7 +28,7 @@ const mockParkings = [
     name: "ТЦ Samarqand Darvoza",
     address: "ул. Коратош, 5А",
     totalSpots: 150,
-    availableSpots: 12,
+    availableSpots: 0,
     pricePerHour: 4000,
     hasCharging: false,
   },
@@ -72,15 +73,31 @@ const filteredParkings = computed(() => {
       p.name.toLowerCase().includes(debouncedSearchQuery.value.toLowerCase()) ||
       p.address
         .toLowerCase()
-        .includes(debouncedSearchQuery.value.toLowerCase());
+        .includes(debouncedSearchQuery.value.toLowerCase())
+
     const matchesPrice =
       p.pricePerHour >= priceRange.value[0] &&
-      p.pricePerHour <= priceRange.value[1];
-    const matchesCharging = !onlyWithCharging || p.hasCharging;
-    const matchesAvailable = !onlyAvailable || p.availableSpots > 0;
-    return matchesSearch && matchesPrice && matchesCharging && matchesAvailable;
-  });
-});
+      p.pricePerHour <= priceRange.value[1]
+
+    let matchesCharging = true
+    if (selectValue.value === 'With Charging') {
+      matchesCharging = p.hasCharging === true
+    } else if (selectValue.value === 'Without Charging') {
+      matchesCharging = p.hasCharging === false
+    }
+
+    const matchesAvailable =
+      !onlyAvailable.value || p.availableSpots > 0
+
+    return (
+      matchesSearch &&
+      matchesPrice &&
+      matchesCharging &&
+      matchesAvailable
+    )
+  })
+})
+
 
 const direction = ref<"right" | "bottom">("right");
 
@@ -125,7 +142,13 @@ onMounted(() => {
 
         <template #body>
           <div class="space-y-4 w-md">
-            <UCheckbox size="xl" label="EV Charger" />
+            <USelect v-model="selectValue" size="lg" :items="selectItems" class="w-40" />
+
+            <UCheckbox
+              v-model="onlyAvailable"
+              size="xl"
+              label="Spot available"
+            />
 
             <div class="space-y-2">
               <h4>Price</h4>
