@@ -14,55 +14,57 @@ const onPriceCommit = (value: [number, number]) => {
 const mockParkings = [
   {
     id: 1,
-    name: "ТЦ Mega Planet",
-    address: "ул. Мустакиллик, 75",
-    lat: 41.3111,
-    lng: 69.2797,
-    totalSpots: 200,
-    availableSpots: 45,
-    pricePerHour: 5000,
+    name: "TATU Fergana Branch",
+    address: "Mustaqillik Street, Fergana",
+    lat: 40.3896,
+    lng: 71.783,
+    totalSpots: 120,
+    availableSpots: 35,
+    pricePerHour: 4000,
     hasCharging: true,
   },
   {
     id: 2,
-    name: "ТЦ Samarqand Darvoza",
-    address: "ул. Коратош, 5А",
-    totalSpots: 150,
+    name: "Fergana Polytechnic Institute",
+    address: "Alisher Navoi Avenue, Fergana",
+    lat: 40.3858,
+    lng: 71.7849,
+    totalSpots: 180,
     availableSpots: 0,
-    pricePerHour: 4000,
-    hasCharging: false,
-  },
-  {
-    id: 3,
-    name: "Бизнес-центр Пойтахт",
-    address: "пр. Амира Темура, 107",
-    lat: 41.3045,
-    lng: 69.2689,
-    totalSpots: 100,
-    availableSpots: 78,
-    pricePerHour: 6000,
-    hasCharging: true,
-  },
-  {
-    id: 4,
-    name: "ТЦ Next",
-    address: "ул. Шота Руставели, 22",
-    lat: 41.2867,
-    lng: 69.2201,
-    totalSpots: 80,
-    availableSpots: 5,
     pricePerHour: 3500,
     hasCharging: false,
   },
   {
+    id: 3,
+    name: "Central Business Center Fergana",
+    address: "Sayilgoh Street, Fergana",
+    lat: 40.3869,
+    lng: 71.7892,
+    totalSpots: 90,
+    availableSpots: 42,
+    pricePerHour: 5000,
+    hasCharging: true,
+  },
+  {
+    id: 4,
+    name: "Fergana City Mall",
+    address: "Yangi Hayot Street, Fergana",
+    lat: 40.3921,
+    lng: 71.7754,
+    totalSpots: 150,
+    availableSpots: 18,
+    pricePerHour: 3000,
+    hasCharging: false,
+  },
+  {
     id: 5,
-    name: "Гостиница Интернациональ",
-    address: "ул. Амира Темура, 107Б",
-    lat: 41.3089,
-    lng: 69.2756,
-    totalSpots: 60,
-    availableSpots: 32,
-    pricePerHour: 7000,
+    name: "International Hotel Fergana",
+    address: "University Street, Fergana",
+    lat: 40.3883,
+    lng: 71.7816,
+    totalSpots: 70,
+    availableSpots: 27,
+    pricePerHour: 6500,
     hasCharging: true,
   },
 ];
@@ -73,31 +75,24 @@ const filteredParkings = computed(() => {
       p.name.toLowerCase().includes(debouncedSearchQuery.value.toLowerCase()) ||
       p.address
         .toLowerCase()
-        .includes(debouncedSearchQuery.value.toLowerCase())
+        .includes(debouncedSearchQuery.value.toLowerCase());
 
     const matchesPrice =
       p.pricePerHour >= priceRange.value[0] &&
-      p.pricePerHour <= priceRange.value[1]
+      p.pricePerHour <= priceRange.value[1];
 
-    let matchesCharging = true
-    if (selectValue.value === 'With Charging') {
-      matchesCharging = p.hasCharging === true
-    } else if (selectValue.value === 'Without Charging') {
-      matchesCharging = p.hasCharging === false
+    let matchesCharging = true;
+    if (selectValue.value === "With Charging") {
+      matchesCharging = p.hasCharging === true;
+    } else if (selectValue.value === "Without Charging") {
+      matchesCharging = p.hasCharging === false;
     }
 
-    const matchesAvailable =
-      !onlyAvailable.value || p.availableSpots > 0
+    const matchesAvailable = !onlyAvailable.value || p.availableSpots > 0;
 
-    return (
-      matchesSearch &&
-      matchesPrice &&
-      matchesCharging &&
-      matchesAvailable
-    )
-  })
-})
-
+    return matchesSearch && matchesPrice && matchesCharging && matchesAvailable;
+  });
+});
 
 const direction = ref<"right" | "bottom">("right");
 
@@ -142,7 +137,12 @@ onMounted(() => {
 
         <template #body>
           <div class="space-y-4 w-md">
-            <USelect v-model="selectValue" size="lg" :items="selectItems" class="w-40" />
+            <USelect
+              v-model="selectValue"
+              size="lg"
+              :items="selectItems"
+              class="w-40"
+            />
 
             <UCheckbox
               v-model="onlyAvailable"
