@@ -15,7 +15,9 @@ interface SessionCardProps {
   onEndSession?: (id: string) => void;
   onNavigate?: (id: string) => void;
 }
+const { session } = defineProps<SessionCardProps>();
 
+const elapsedSeconds = ref(0);
 function formatDuration(seconds: number): string {
   const hours = Math.floor(seconds / 3600);
   const minutes = Math.floor((seconds % 3600) / 60);
@@ -26,38 +28,120 @@ function formatDuration(seconds: number): string {
     .padStart(2, "0")}:${secs.toString().padStart(2, "0")}`;
 }
 
-defineProps<SessionCardProps>();
+const hours = computed(() => elapsedSeconds.value / 3600);
+
+const baseCost = computed(() => hours.value * session.pricePerHour);
+
+const discount = computed(() =>
+  session.discountPercent ? baseCost.value * (session.discountPercent / 100) : 0
+);
+
+const totalCost = computed(() => Math.max(0, baseCost.value - discount.value));
+
+const getTimerColor = computed(() => {
+  if (hours.value < 1) return "text-parking-available";
+  if (hours.value < 3) return "text-parking-reserved";
+  return "text-parking-occupied";
+});
+
+let interval: ReturnType<typeof setInterval>;
+
+onMounted(() => {
+  const startTimestamp =
+    typeof session.startTime === "string"
+      ? new Date(session.startTime).getTime()
+      : session.startTime.getTime();
+
+  const updateElapsed = () => {
+    elapsedSeconds.value = Math.floor((Date.now() - startTimestamp) / 1000);
+  };
+
+  updateElapsed();
+  interval = setInterval(updateElapsed, 1000);
+});
+
+onUnmounted(() => {
+  clearInterval(interval);
+});
 </script>
 
 <template>
-  <UCard>
-    <div class="p-4">
-      <h2 class="text-xl font-semibold mb-2">{{ session.parkingName }}</h2>
-      <p class="text-gray-600 mb-1">{{ session.parkingAddress }}</p>
-      <p class="text-gray-600 mb-1">Spot: {{ session.spotNumber }}</p>
-      <p class="text-gray-600 mb-1">Vehicle: {{ session.vehiclePlate }}</p>
-      <p class="text-gray-600 mb-1">
-        Started at: {{ session.startTime.toLocaleString() }}
-      </p>
-      <p class="text-gray-600 mb-4">
-        Duration:
-        {{
-          formatDuration(
-            Math.floor(
-              (Date.now() - new Date(session.startTime).getTime()) / 1000
-            )
-          )
-        }}
-      </p>
+  <UCard class="overflow-hidden border-l-4 border-l-primary">
+    <div class="flex items-start justify-between gap-4">
+      <div class="flex-1">
+        <div class="flex items-center gap-2 mb-2">
+          <UBadge
+            variant="soft"
+            class="font-mono"
+            :data-testid="`badge-spot-${session.id}`"
+          >
+            {{ session.spotNumber }}
+          </UBadge>
 
-      <div class="flex space-x-2"></div>
+          <UBadge variant="outline" :data-testid="`badge-plate-${session.id}`">
+            <Icon name="i-lucide-car" class="h-3 w-3 mr-1" />
+            {{ session.vehiclePlate }}
+          </UBadge>
+        </div>
 
-      <UButton
-        label="Navigate"
-        color="primary"
-        @click="onNavigate && onNavigate(session.id.toString())"
+        <h3
+          class="font-semibold text-lg"
+          :data-testid="`text-parking-${session.id}`"
+        >
+          {{ session.parkingName }}
+        </h3>
+        <div class="flex items-center gap-1 text-sm text-slate-400 mt-1">
+          <Icon name="i-lucide-map-pin" class="h-3.5 w-3.5" />
+          <span>{{ session.parkingAddress }}</span>
+        </div>
+      </div>
+
+      <div class="text-right">
+        <div class="flex items-center gap-1 text-sm text-slate-400 mb-1">
+          <Icon name="i-lucide-clock" class="h-3.5 w-3.5" />
+
+          <span>Time</span>
+        </div>
+
+        <div
+          :class="'font-mono text-2xl font-bold' + ' ' + getTimerColor"
+          :data-testid="`timer-${session.id}`"
+        >
+          {{ formatDuration(elapsedSeconds) }}
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-4 p-3 bg-muted/50 rounded-lg">
+      <div class="flex items-center justify-between text-sm">
+        <span class="text-slate-400">Basic cost:</span>
+
+        <span>{{ Math.round(baseCost).toLocaleString() }} uzs</span>
+      </div>
+
+      <div
+        v-if="session.discountPercent && session.discountPercent > 0"
+        class="flex items-center justify-between text-sm text-parking-available"
       >
-      </UButton>
+        <span>Discount {{ session.discountPercent + "%" }}:</span>
+
+        <span>-{{ Math.round(discount).toLocaleString() }} uzs</span>
+      </div>
+      <div
+        class="flex items-center justify-between mt-2 pt-2 border-t border-border"
+      >
+        <span class="font-medium flex items-center gap-1">
+          <Icon name="i-lucide-credit-card" class="h-4 w-4" />
+          To be paid:
+        </span>
+
+        <span
+          class="text-xl font-bold"
+          :data-testid="`text-cost-${session.id}`"
+        >
+          {{ Math.round(totalCost).toLocaleString() }} uzs
+        </span>
+      </div>
     </div>
   </UCard>
 </template>

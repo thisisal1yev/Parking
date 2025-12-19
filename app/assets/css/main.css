@@ -15,8 +15,12 @@
   --color-green-800: #016538;
   --color-green-900: #0a5331;
   --color-green-950: #052e16;
+
+  --color-parking-available: #24b36a;
+  --color-parking-occupied: #e01414;
+  --color-parking-reserved: #f59a0b;
 }
 
 body {
-  @apply dark:text-white text-black font-montserrat; 
+  @apply dark:text-white text-black font-montserrat;
 }

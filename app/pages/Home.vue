@@ -173,7 +173,6 @@ onMounted(() => {
       <USwitch
         @change="() => (mode === 'map' ? (mode = 'list') : (mode = 'map'))"
         label="List"
-        color="info"
         size="xl"
       />
     </div>
