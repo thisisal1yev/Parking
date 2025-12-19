@@ -53,7 +53,7 @@ const items: DropdownMenuItem[][] = [
       </nav>
 
       <div class="flex items-center">
-        <UColorModeButton as="button" class="mr-1.5" />
+        <UColorModeButton as="button" class="mr-2" />
 
         <ClientOnly>
           <UDropdownMenu

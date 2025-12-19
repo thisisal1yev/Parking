@@ -31,7 +31,7 @@ const occupancyPercent =
         </h3>
 
         <div class="flex items-center gap-1 text-sm text-muted-foreground mt-1">
-          <Icon name="lucide:map-pin" class="h-3.5 w-3.5" />
+          <Icon name="lucide:map-pin" class="h-3.5 w-3.5 bg-primary" />
 
           <span>{{ parking.address }}</span>
         </div>
@@ -48,7 +48,10 @@ const occupancyPercent =
     <div class="space-y-3">
       <div class="flex items-center justify-between text-sm">
         <div class="flex items-center gap-1.5">
-          <Icon name="lucide:car" class="h-4 w-4 text-muted-foreground" />
+          <Icon
+            name="lucide:car"
+            class="h-4 w-4 text-muted-foreground bg-primary"
+          />
 
           <span>
             <span

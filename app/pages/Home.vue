@@ -161,7 +161,7 @@ onMounted(() => {
                 :step="10"
               />
 
-              <div class="flex justify-between text-sm font-medium">
+              <div class="flex justify-between text-sm font-medium mt-1">
                 <span>{{ priceRange[0].toLocaleString() }}</span>
                 <span>{{ priceRange[1].toLocaleString() }}</span>
               </div>
