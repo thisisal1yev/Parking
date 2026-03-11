@@ -9,26 +9,26 @@
     "postinstall": "nuxt prepare",
     "lint": "eslint .",
     "typecheck": "nuxt typecheck",
-    "seed": "bun tsx prisma/seed.ts"
+    "prisma:seed": "bun tsx prisma/seed.ts"
   },
   "dependencies": {
-    "@iconify-json/lucide": "^1.2.80",
-    "@iconify-json/simple-icons": "^1.2.62",
-    "@nuxt/ui": "^4.2.1",
-    "@prisma/adapter-pg": "^7.1.0",
-    "@prisma/client": "^7.1.0",
+    "@iconify-json/lucide": "^1.2.96",
+    "@iconify-json/simple-icons": "^1.2.73",
+    "@nuxt/ui": "^4.5.1",
+    "@prisma/adapter-pg": "^7.4.2",
+    "@prisma/client": "^7.4.2",
     "bcrypt": "^6.0.0",
-    "nuxt": "^4.2.2"
+    "nuxt": "^4.3.1"
   },
   "devDependencies": {
-    "@nuxt/eslint": "^1.12.1",
+    "@nuxt/eslint": "^1.15.2",
     "@types/bcrypt": "^6.0.0",
-    "dotenv": "^17.2.3",
-    "eslint": "^9.39.2",
-    "prisma": "^7.1.0",
+    "dotenv": "^17.3.1",
+    "eslint": "^9.39.4",
+    "prisma": "^7.4.2",
     "tsx": "^4.21.0",
     "typescript": "^5.9.3",
-    "vue-tsc": "^3.1.8"
+    "vue-tsc": "^3.2.5"
   },
   "packageManager": "pnpm@10.23.0"
 }
