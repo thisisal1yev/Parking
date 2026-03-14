@@ -127,12 +127,6 @@ The application uses the following main entities:
 - **Reservation** - Booking records with time slots
 - **Session** - Authentication sessions
 
-## Deployment
-
-### Vercel
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=<your-repo-url>)
-
 ### Manual Deployment
 
 1. Build the application: `pnpm build`

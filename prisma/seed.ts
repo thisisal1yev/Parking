@@ -17,7 +17,7 @@ async function up() {
       {
         email: "artificialSam@mail.com",
         name: "Sam Altman",
-        password: hashSync("1235678", 10),
+        password: hashSync("12345678", 10),
         role: "USER",
       },
     ],

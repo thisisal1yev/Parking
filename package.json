@@ -12,13 +12,14 @@
     "prisma:seed": "bun tsx prisma/seed.ts"
   },
   "dependencies": {
-    "@iconify-json/lucide": "^1.2.96",
+    "@iconify-json/lucide": "^1.2.97",
     "@iconify-json/simple-icons": "^1.2.73",
     "@nuxt/ui": "^4.5.1",
     "@prisma/adapter-pg": "^7.5.0",
     "@prisma/client": "^7.5.0",
     "bcrypt": "^6.0.0",
-    "nuxt": "^4.3.1"
+    "nuxt": "^4.4.2",
+    "nuxt-auth-utils": "^0.5.29"
   },
   "devDependencies": {
     "@nuxt/eslint": "^1.15.2",

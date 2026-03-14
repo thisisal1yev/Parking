@@ -72,7 +72,7 @@ const occupancyPercent =
         </span>
       </div>
 
-      <UProgress v-model="occupancyPercent" />
+      <UProgress :value="occupancyPercent" />
 
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-1">

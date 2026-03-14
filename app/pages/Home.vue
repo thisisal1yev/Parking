@@ -1,4 +1,8 @@
 <script lang="ts" setup>
+definePageMeta({
+  layout: 'default',
+})
+
 const mode = ref<"map" | "list">("map");
 const searchQuery = ref("");
 const debouncedSearchQuery = useDebounce(searchQuery, 400);
@@ -130,12 +134,10 @@ onMounted(() => {
           leading-icon="i-lucide-sliders-horizontal"
         />
 
-        <template #header>
+        <div class="p-4">
           <h4 class="text-2xl font-bold mb-2">Filters</h4>
-          <p class="text-slate-500">This panel can change filters</p>
-        </template>
-
-        <template #body>
+          <p class="text-slate-500 mb-4">This panel can change filters</p>
+          
           <div class="space-y-4 w-md">
             <USelect
               v-model="selectValue"
@@ -167,7 +169,7 @@ onMounted(() => {
               </div>
             </div>
           </div>
-        </template>
+        </div>
       </UDrawer>
 
       <USwitch
