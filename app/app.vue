@@ -3,7 +3,7 @@
     <UApp>
       <UMain>
         <NuxtPage />
-        <UNotifications />
+        <UToaster />
       </UMain>
     </UApp>
   </NuxtLayout>
